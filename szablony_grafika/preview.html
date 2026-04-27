@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile · Charcoal Ember</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #0a0805; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+  #root { width: 100vw; height: 100vh; }
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+
+<script type="text/babel" data-presets="env,react">
+const { DesignCanvas, DCSection, DCArtboard, IOSDevice } = window;
+
+// Wrapper: iOS device + iframe scrolled to a target Y po załadowaniu.
+function PhonePreview({ src, scrollTo = 0, label }) {
+  const ref = React.useRef(null);
+
+  const handleLoad = () => {
+    if (!ref.current) return;
+    try {
+      // wymuś szerokość mobile (do 402 - paddingi = ~370)
+      const doc = ref.current.contentDocument;
+      if (doc && scrollTo) {
+        ref.current.contentWindow.scrollTo(0, scrollTo);
+      }
+    } catch (e) { /* cross-origin? nie powinno się zdarzyć */ }
+  };
+
+  return (
+    <IOSDevice width={390} height={844} dark={true}>
+      <div style={{ width: '100%', height: '100%', overflow: 'hidden', background: '#0d0a08' }}>
+        <iframe
+          ref={ref}
+          src={src}
+          onLoad={handleLoad}
+          style={{
+            width: '100%',
+            height: '100%',
+            border: 'none',
+            display: 'block',
+            background: '#0d0a08'
+          }}
+        />
+      </div>
+    </IOSDevice>
+  );
+}
+
+function App() {
+  return (
+    <DesignCanvas>
+      <DCSection
+        id="mobile-states"
+        title="Charcoal Ember · mobile"
+        subtitle="Ten sam szablon na iPhone — lista, lista po przewinięciu, strona przepisu"
+      >
+        <DCArtboard id="list-top" label="① Lista — top" width={420} height={900}>
+          <PhonePreview src="../szablon-charcoal-ember.html" scrollTo={0} />
+        </DCArtboard>
+
+        <DCArtboard id="list-scroll" label="② Lista — scroll + filtry" width={420} height={900}>
+          <PhonePreview src="../szablon-charcoal-ember.html?scroll=320" scrollTo={320} />
+        </DCArtboard>
+
+        <DCArtboard id="recipe" label="③ Przepis — szczegół" width={420} height={900}>
+          <PhonePreview src="../przepis-makaron.html" scrollTo={0} />
+        </DCArtboard>
+
+        <DCArtboard id="recipe-scroll" label="④ Przepis — składniki + kroki" width={420} height={900}>
+          <PhonePreview src="../przepis-makaron.html?scroll=600" scrollTo={600} />
+        </DCArtboard>
+      </DCSection>
+    </DesignCanvas>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+</script>
+</body>
+</html>
