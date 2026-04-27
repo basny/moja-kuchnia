@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bardzo pistacjowa babka · Moja kuchnia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=DM+Sans:opsz,wght@9..40,300..800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>:root {
+    --bg: #0d0a08; --panel: #161210; --panel-2: #1c1714;
+    --border: #2a2420; --border-2: #3a322c;
+    --text: #f4ebd6; --muted: #8a8070; --soft: #c8bca8;
+    --accent: #e8732a; --accent-2: #ffaa66; --accent-glow: #e8732a55;
+    --surface: var(--panel); --radius: 16px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--bg); }
+body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.65; min-height: 100vh;
+    background-image:
+        radial-gradient(ellipse at 80% 10%, rgba(232,115,42,.18) 0%, transparent 55%),
+        radial-gradient(ellipse at 10% 100%, rgba(176,200,74,.06) 0%, transparent 50%),
+        linear-gradient(var(--border) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: auto, auto, 64px 64px, 64px 64px;
+    background-attachment: fixed;
+}
+::selection { background: var(--accent); color: var(--bg); }
+header {
+    background: rgba(13,10,8,.85); backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border); padding: 1.1rem 2rem;
+    display: flex; align-items: center; gap: 1.5rem;
+    position: sticky; top: 0; z-index: 100;
+}
+header h1 {
+    font-family: 'Fraunces', serif; font-weight: 400; font-style: italic;
+    font-size: 1.6rem; letter-spacing: -.02em; flex: 1;
+}
+header h1 a { text-decoration: none; color: inherit; }
+header h1 a::after {
+    content: ''; display: inline-block; width: 6px; height: 6px;
+    background: var(--accent); border-radius: 50%;
+    margin-left: 6px; margin-bottom: 4px; box-shadow: 0 0 12px var(--accent);
+}
+#search {
+    border: 1px solid var(--border-2); border-radius: 999px;
+    padding: .5rem 1rem; font-size: .9rem; width: 260px;
+    background: var(--panel); color: var(--text); outline: none; font-family: inherit;
+    transition: border-color .2s, box-shadow .2s;
+}
+#search:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+#search::placeholder { color: var(--muted); }
+.container { max-width: 1280px; margin: 0 auto; padding: 2.5rem 2rem; }
+.hero { margin-bottom: 2.5rem; }
+.hero .eyebrow {
+    font-family: 'DM Mono', monospace; font-size: .72rem;
+    letter-spacing: .25em; text-transform: uppercase; color: var(--accent); margin-bottom: .8rem;
+}
+.hero h2 {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: clamp(2.5rem,6vw,4.5rem); line-height: .95;
+    letter-spacing: -.04em; margin-bottom: .6rem; font-variation-settings: 'opsz' 144;
+}
+.hero h2 em { font-style: italic; color: var(--accent); }
+.hero p { font-size: 1.05rem; color: var(--muted); max-width: 540px; }
+.filters {
+    display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .75rem;
+    padding: .35rem; background: var(--panel); border: 1px solid var(--border);
+    border-radius: 999px; width: fit-content;
+}
+.filter-btn {
+    border: none; background: transparent; border-radius: 999px;
+    padding: .5rem 1rem; font-family: inherit; font-size: .85rem; font-weight: 500;
+    cursor: pointer; transition: all .18s; color: var(--soft); white-space: nowrap;
+}
+.filter-btn:hover { color: var(--text); background: var(--panel-2); }
+.filter-btn.active { background: var(--accent); color: var(--bg); box-shadow: 0 4px 16px var(--accent-glow); }
+.filters-tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: 2rem; }
+.filters-tags .filter-btn {
+    background: transparent; border: 1px solid var(--border-2);
+    color: var(--muted); font-size: .78rem; padding: .3rem .8rem;
+}
+.filters-tags .filter-btn:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+.filters-tags .filter-btn.active { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.25rem; }
+.card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius);
+    display: flex; flex-direction: column;
+    transition: transform .25s, box-shadow .25s, border-color .25s;
+    overflow: hidden; cursor: pointer; text-decoration: none; color: inherit; position: relative;
+}
+.card::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, var(--cat-color, var(--accent)) 0%, transparent 50%);
+    opacity: 0; transition: opacity .3s; pointer-events: none; mix-blend-mode: screen;
+}
+.card:hover {
+    transform: translateY(-4px); border-color: var(--cat-color, var(--accent));
+    box-shadow: 0 24px 48px rgba(0,0,0,.4), 0 0 0 1px var(--cat-color, var(--accent));
+}
+.card:hover::before { opacity: .12; }
+.card-image {
+    aspect-ratio: 16/10;
+    background:
+        radial-gradient(ellipse at 30% 30%, var(--cat-color, var(--accent)) 0%, transparent 55%),
+        radial-gradient(ellipse at 70% 80%, var(--cat-soft, var(--panel-2)) 0%, transparent 55%),
+        linear-gradient(160deg, var(--cat-color, var(--accent)) 0%, var(--cat-soft, var(--panel-2)) 100%);
+    position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center;
+}
+.card-image::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 100%, rgba(0,0,0,.5) 0%, transparent 60%);
+}
+.card-image .emoji {
+    font-size: 4rem; filter: drop-shadow(0 8px 24px rgba(0,0,0,.5));
+    opacity: .85; position: relative; z-index: 1;
+}
+.badge-time {
+    position: absolute; top: .75rem; left: .75rem;
+    background: rgba(0,0,0,.55); backdrop-filter: blur(10px);
+    color: #fff; padding: .3rem .7rem; border-radius: 999px;
+    font-size: .72rem; font-weight: 600; font-family: 'DM Mono', monospace;
+    letter-spacing: .05em; border: 1px solid rgba(255,255,255,.15); z-index: 2;
+}
+.card-body { padding: 1.25rem 1.4rem 1.4rem; flex: 1; display: flex; flex-direction: column; }
+.card-cat {
+    font-family: 'DM Mono', monospace; font-size: .68rem; font-weight: 600;
+    letter-spacing: .2em; text-transform: uppercase; margin-bottom: .5rem;
+    color: var(--cat-color, var(--accent)); display: flex; align-items: center; gap: .5rem;
+}
+.card-cat::before { content: ''; width: 18px; height: 1px; background: currentColor; }
+.card h2 {
+    font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 500;
+    margin-bottom: .8rem; line-height: 1.15; letter-spacing: -.02em; color: var(--text);
+}
+.card-meta { display: flex; flex-wrap: wrap; gap: .35rem; margin-bottom: .9rem; }
+.badge {
+    background: var(--panel-2); border: 1px solid var(--border-2); border-radius: 6px;
+    padding: .2rem .6rem; font-size: .75rem; color: var(--soft);
+    font-family: 'DM Mono', monospace; letter-spacing: .03em;
+}
+.badge.kcal  { color: #ffaa66; border-color: #4a2818; background: rgba(232,115,42,.1); }
+.badge.bialko { color: #b0c84a; border-color: #3a4818; background: rgba(176,200,74,.08); }
+.card-tags { margin-top: auto; display: flex; flex-wrap: wrap; gap: .3rem; }
+.tag {
+    background: transparent; border-radius: 999px; padding: .15rem .6rem;
+    font-size: .7rem; color: var(--muted); border: 1px solid var(--border-2);
+    font-family: 'DM Mono', monospace;
+}
+.tag::before { content: '#'; opacity: .5; margin-right: 1px; }
+.cat-dania   { --cat-color: #e8732a; --cat-soft: #5a2a10; }
+.cat-drinki  { --cat-color: #5ab0d0; --cat-soft: #1a3a48; }
+.cat-kanapki { --cat-color: #b0c84a; --cat-soft: #3a4818; }
+.cat-slodkie, .cat-s-odkie { --cat-color: #e04a82; --cat-soft: #4a1830; }
+.recipe-header {
+    background: var(--panel); border-bottom: 1px solid var(--border); padding: 2.5rem 2rem 3rem;
+}
+.recipe-header .inner { max-width: 880px; margin: 0 auto; }
+.recipe-header .back {
+    color: var(--muted); text-decoration: none; font-size: .85rem;
+    display: inline-flex; align-items: center; gap: .4rem; margin-bottom: 1.5rem;
+    font-family: 'DM Mono', monospace; letter-spacing: .08em;
+    text-transform: uppercase; transition: color .15s;
+}
+.recipe-header .back:hover { color: var(--accent); }
+.recipe-header .eyebrow {
+    font-family: 'DM Mono', monospace; font-size: .72rem;
+    letter-spacing: .3em; text-transform: uppercase;
+    color: var(--cat-color, var(--accent)); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: .6rem;
+}
+.recipe-header .eyebrow::before { content: ''; width: 24px; height: 1px; background: currentColor; }
+.recipe-header h1 {
+    font-family: 'Fraunces', serif; font-weight: 400;
+    font-size: clamp(2rem,5vw,3.5rem); line-height: .98;
+    letter-spacing: -.03em; font-variation-settings: 'opsz' 144; margin-bottom: 1rem;
+}
+.recipe-header .meta-row {
+    display: flex; flex-wrap: wrap; gap: 2rem;
+    margin-top: 1.8rem; padding-top: 1.5rem; border-top: 1px solid var(--border);
+}
+.recipe-header .stat { display: flex; flex-direction: column; }
+.recipe-header .stat .num {
+    font-family: 'Fraunces', serif; font-size: 1.8rem; font-weight: 500;
+    letter-spacing: -.02em; color: var(--text);
+}
+.recipe-header .stat .num small { font-size: .75em; color: var(--muted); font-weight: 400; margin-left: 2px; }
+.recipe-header .stat .lbl {
+    font-family: 'DM Mono', monospace; font-size: .7rem;
+    text-transform: uppercase; letter-spacing: .15em; color: var(--muted);
+}
+.recipe-body { max-width: 780px; margin: 0 auto; padding: 3rem 2rem 4rem; font-size: 1.02rem; color: var(--soft); }
+.recipe-body h1 {
+    font-family: 'Fraunces', serif; font-size: 1.6rem; font-weight: 500;
+    margin: 2.5rem 0 1rem; padding-bottom: .5rem; border-bottom: 1px solid var(--border);
+    color: var(--text); letter-spacing: -.02em;
+}
+.recipe-body h2 {
+    font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 500;
+    margin: 2rem 0 .7rem; color: var(--cat-color, var(--accent)); letter-spacing: -.01em;
+}
+.recipe-body h3 {
+    font-family: 'DM Mono', monospace; font-size: .78rem; font-weight: 600;
+    margin: 1.4rem 0 .5rem; color: var(--muted); text-transform: uppercase; letter-spacing: .15em;
+}
+.recipe-body p { margin-bottom: 1rem; line-height: 1.7; }
+.recipe-body ul, .recipe-body ol { margin: .5rem 0 1rem 1.5rem; }
+.recipe-body li { margin-bottom: .35rem; line-height: 1.6; }
+.recipe-body li::marker { color: var(--cat-color, var(--accent)); }
+.recipe-body strong { color: var(--text); font-weight: 600; }
+.recipe-body em { color: var(--text); }
+.recipe-body hr { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+.recipe-body blockquote {
+    border-left: 3px solid var(--cat-color, var(--accent));
+    padding: .5rem 0 .5rem 1.2rem; margin: 1.2rem 0;
+    color: var(--text); font-family: 'Fraunces', serif; font-style: italic; font-size: 1.1rem;
+}
+.recipe-body table {
+    width: 100%; border-collapse: collapse; font-size: .9rem;
+    margin: 1rem 0 1.5rem; background: var(--panel);
+    border-radius: 8px; overflow: hidden; border: 1px solid var(--border);
+}
+.recipe-body th {
+    background: var(--panel-2); border-bottom: 1px solid var(--border);
+    padding: .6rem .9rem; text-align: left; font-weight: 600; color: var(--text);
+    font-family: 'DM Mono', monospace; font-size: .78rem; text-transform: uppercase; letter-spacing: .08em;
+}
+.recipe-body td { border-bottom: 1px solid var(--border); padding: .55rem .9rem; color: var(--soft); }
+.recipe-body tbody tr:last-child td {
+    font-weight: 600; background: rgba(232,115,42,.08); color: var(--text); border-bottom: none;
+}
+.recipe-body tbody tr:hover td { background: var(--panel-2); }
+.empty {
+    text-align: center; padding: 5rem 2rem; color: var(--muted);
+    font-family: 'Fraunces', serif; font-style: italic; font-size: 1.2rem;
+}
+footer {
+    text-align: center; padding: 2.5rem 2rem; color: var(--muted);
+    font-size: .78rem; border-top: 1px solid var(--border); margin-top: 4rem;
+    font-family: 'DM Mono', monospace; letter-spacing: .15em; text-transform: uppercase;
+}
+footer span { color: var(--accent); }
+footer a { color: var(--muted); text-decoration: none; }
+footer a:hover { color: var(--accent); }
+@media (max-width: 720px) {
+    header { flex-wrap: wrap; gap: .8rem; }
+    #search { width: 100%; }
+    .container { padding: 1.5rem 1rem; }
+    .filters { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+    .recipe-header { padding: 1.5rem 1rem 2rem; }
+    .recipe-header .meta-row { gap: 1.2rem; }
+    .recipe-header .stat .num { font-size: 1.4rem; }
+    .recipe-body { padding: 2rem 1rem 3rem; }
+    .grid { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body class="cat-slodkie">
+<header>
+  <h1><a href="index.html">Moja kuchnia</a></h1>
+  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html'}">
+</header>
+<section class="recipe-header cat-slodkie">
+  <div class="inner">
+    <a href="index.html" class="back">← wszystkie przepisy</a>
+    <div class="eyebrow">Słodkie</div>
+    <h1>Bardzo pistacjowa babka</h1>
+    <div class="meta-row"><div class="stat"><span class="num">90<small>min</small></span><span class="lbl">czas</span></div><div class="stat"><span class="num">&times;10-12</span><span class="lbl">porcji</span></div></div>
+  </div>
+</section>
+<article class="recipe-body">
+<h1>🧾 Składniki</h1>
+<h3>Babka pistacjowa</h3>
+<ul>
+<li>2 szklanki (260 g) obranych niesolonych pistacji (u mnie prażone) + do dekoracji</li>
+<li>1 ½ szklanki (200 g) mąki pszennej + do obsypania formy</li>
+<li>1 ½ łyżeczki proszku do pieczenia</li>
+<li>1 łyżeczki soli morskiej drobnoziarnistej lub ½ łyżeczki soli stołowej</li>
+<li>6 dużych jajek, w temperaturze pokojowej</li>
+<li>1 ¼ szklanki (250 g) cukru</li>
+<li>1 łyżeczka pasty waniliowej</li>
+<li>½ łyżeczki naturalnego ekstraktu migdałowego (nie aromatu!)</li>
+<li>150 masła, stopionego i ostudzonego + miękkie masło do wysmarowania formy</li>
+<li>¼ szklanki (60 g) oleju rzepakowego</li>
+<li>200 g malin, świeżych lub mrożonych</li>
+</ul>
+<h3>Polewa pistacjowa</h3>
+<ul>
+<li>180 g białej czekolady, posiekanej</li>
+<li>⅓ szklanki (80 ml) śmietanki 30%</li>
+<li>2 łyżki pasty pistacjowej</li>
+</ul>
+<hr />
+<h2>👨‍🍳 Przygotowanie</h2>
+<ol>
+<li>Rozgrzej piekarnik do 160°C (góra-dół). Formę do babki o pojemności 3 l posmaruj bardzo sumiennie miękkim masłem i obsyp mąką.</li>
+<li>Przełóż pistacje, mąkę, sól i proszek do pieczenia do dużego malaksera. Zblenduj pulsacyjnie, aż pistacje zamienią się w mąkę.</li>
+<li>W dużej misce utrzyj jajka z cukrem na puszysty kogel mogel. Dodaj pastę waniliową i ekstrakt migdałowy. Miksując, wlej masło, a następnie olej. Wsyp suche składniki i wymieszaj do połączenia. W połowie mieszania dodaj połowę malin.</li>
+<li>Przełóż masę do foremki. Posyp resztą malin, lekko je wciskając. Piecz 70–90 minut, aż patyczek wychodzi lekko mokry. Studź 10 minut w foremce, a następnie obróć na talerz. Wystudź całkowicie.</li>
+<li>Zagotuj śmietankę, zdejmij z ognia i dodaj białą czekoladę. Zostaw 10–15 sekund, mieszaj do rozpuszczenia. Dodaj pastę pistacjową.</li>
+<li>Polej babkę polewą i posyp posiekanymi pistacjami.</li>
+</ol>
+<hr />
+<h2>⚖️ Wskazówki</h2>
+<ul>
+<li>Babka będzie równie dobrze smakować w wersji migdałowej</li>
+<li>Surowe pistacje zastąp płatkami migdałowymi</li>
+<li>W polewie pastę pistacjową zastąp ½ łyżeczki naturalnego ekstraktu migdałowego</li>
+<li>Jeszcze lepiej smakuje na następny dzień, gdy smak pistacji wybrzmiewamy</li>
+</ul>
+<hr />
+<h2>🔗 Powiązane</h2>
+<ul>
+<li>[[Ciasta]]</li>
+<li>[[Desery]]</li>
+<li>[[Pistacje]]</li>
+</ul>
+<hr />
+</article>
+<footer><a href="index.html">← Wróć do listy przepisów</a></footer>
+</body>
+</html>
