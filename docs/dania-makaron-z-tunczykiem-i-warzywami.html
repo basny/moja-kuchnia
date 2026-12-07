@@ -260,14 +260,14 @@ footer a:hover { color: var(--accent); }
 <body class="cat-dania">
 <header>
   <h1><a href="index.html">Moja kuchnia</a></h1>
-  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html'}">
+  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html?q='+encodeURIComponent(this.value)}">
 </header>
 <section class="recipe-header cat-dania">
   <div class="inner">
     <a href="index.html" class="back">← wszystkie przepisy</a>
     <div class="eyebrow">Dania</div>
     <h1>Makaron z tuńczykiem i warzywami</h1>
-    <div class="meta-row"><div class="stat"><span class="num">20<small>min</small></span><span class="lbl">czas</span></div><div class="stat"><span class="num">&times;1</span><span class="lbl">porcji</span></div><div class="stat"><span class="num">580</span><span class="lbl">kcal</span></div><div class="stat"><span class="num">48<small>g</small></span><span class="lbl">białka</span></div></div>
+    <div class="meta-row"><div class="stat"><span class="num">20<small>min</small></span><span class="lbl">czas</span></div><div class="stat"><span class="num">&times;1</span><span class="lbl">porcji</span></div><div class="stat"><span class="num">580</span><span class="lbl">kcal</span></div><div class="stat"><span class="num">50<small>g</small></span><span class="lbl">białka</span></div></div>
   </div>
 </section>
 <article class="recipe-body">
@@ -306,14 +306,6 @@ footer a:hover { color: var(--accent); }
 <li>Wymieszaj, podsmaż 1–2 min</li>
 <li>Podawaj od razu</li>
 </ol>
-<hr />
-<h2>⚖️ Wskazówki</h2>
-<ul>
-<li>Tuńczyk w sosie własnym (nie w oleju) → mniej tłuszczu, więcej białka</li>
-<li>Jogurt / skyr zamiast śmietany → białko zamiast tłuszczu</li>
-<li>Woda z gotowania makaronu zagęszcza sos naturalnie</li>
-<li>Pełnoziarnisty makaron = więcej błonnika, wolniejszy cukier</li>
-</ul>
 <hr />
 <h2>📊 Wartości odżywcze (szacunek, 1 porcja)</h2>
 <table>
@@ -372,11 +364,19 @@ footer a:hover { color: var(--accent); }
 </tbody>
 </table>
 <hr />
+<h2>⚖️ Wskazówki</h2>
+<ul>
+<li>Tuńczyk w sosie własnym (nie w oleju) → mniej tłuszczu, więcej białka</li>
+<li>Jogurt / skyr zamiast śmietany → białko zamiast tłuszczu</li>
+<li>Woda z gotowania makaronu zagęszcza sos naturalnie</li>
+<li>Pełnoziarnisty makaron = więcej błonnika, wolniejszy cukier</li>
+</ul>
+<hr />
 <h2>🔗 Powiązane</h2>
 <ul>
-<li>[[Makaron]]</li>
-<li>[[Wysokobiałkowe]]</li>
-<li>[[Szybkie kolacje]]</li>
+<li><a href="index.html?q=Makaron">Makaron</a></li>
+<li><a href="index.html?q=Wysokobia%C5%82kowe">Wysokobiałkowe</a></li>
+<li><a href="index.html?q=Szybkie%20kolacje">Szybkie kolacje</a></li>
 </ul>
 <hr />
 </article>

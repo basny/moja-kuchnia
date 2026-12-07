@@ -260,7 +260,7 @@ footer a:hover { color: var(--accent); }
 <body class="cat-kanapki">
 <header>
   <h1><a href="index.html">Moja kuchnia</a></h1>
-  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html'}">
+  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html?q='+encodeURIComponent(this.value)}">
 </header>
 <section class="recipe-header cat-kanapki">
   <div class="inner">
@@ -274,84 +274,84 @@ footer a:hover { color: var(--accent); }
 <h1>🧾 Składniki</h1>
 <h3>Główne</h3>
 <ul>
-<li>1 bagietka  </li>
-<li>200 g sera halloumi  </li>
-<li>6–8 zielonych szparagów  </li>
-<li>1 duża cebula  </li>
+<li>1 bagietka</li>
+<li>200 g sera halloumi</li>
+<li>6–8 zielonych szparagów</li>
+<li>1 duża cebula</li>
 </ul>
 <h3>Dodatki (wybierz 1–2)</h3>
 <ul>
-<li>garść rukoli  </li>
-<li>ogórek (świeży lub piklowany)  </li>
-<li>pomidor  </li>
-<li>pestki dyni / słonecznika  </li>
+<li>garść rukoli</li>
+<li>ogórek (świeży lub piklowany)</li>
+<li>pomidor</li>
+<li>pestki dyni / słonecznika</li>
 </ul>
 <hr />
 <h2>🧈 Karmelizowana cebula</h2>
 <ul>
-<li>1 cebula  </li>
-<li>1 łyżka oliwy  </li>
-<li>szczypta soli  </li>
-<li>½ łyżeczki cukru  </li>
+<li>1 cebula</li>
+<li>1 łyżka oliwy</li>
+<li>szczypta soli</li>
+<li>½ łyżeczki cukru</li>
 </ul>
 <p><strong>Przygotowanie:</strong><br />
 - Pokrój w piórka<br />
 - Smaż na małym ogniu ~10–15 min<br />
 - Dodaj sól i cukier<br />
-- Ma być miękka, złota i lekko słodka  </p>
+- Ma być miękka, złota i lekko słodka</p>
 <hr />
 <h2>🥣 Sos jogurtowo-cytrynowy</h2>
 <ul>
-<li>3 łyżki jogurtu greckiego  </li>
-<li>1 łyżka oliwy  </li>
-<li>1–2 łyżeczki soku z cytryny  </li>
-<li>sól, pieprz  </li>
-<li>opcjonalnie: czosnek  </li>
+<li>3 łyżki jogurtu greckiego</li>
+<li>1 łyżka oliwy</li>
+<li>1–2 łyżeczki soku z cytryny</li>
+<li>sól, pieprz</li>
+<li>opcjonalnie: czosnek</li>
 </ul>
 <hr />
 <h2>👨‍🍳 Przygotowanie</h2>
 <h3>Szparagi</h3>
 <ul>
-<li>Odetnij zdrewniałe końcówki  </li>
-<li>Podsmaż / grilluj 5–7 min  </li>
-<li>Skrop cytryną  </li>
+<li>Odetnij zdrewniałe końcówki</li>
+<li>Podsmaż / grilluj 5–7 min</li>
+<li>Skrop cytryną</li>
 </ul>
 <h3>Halloumi</h3>
 <ul>
-<li>Pokrój w plastry (~1 cm)  </li>
-<li>Smaż / grilluj 2–3 min z każdej strony  </li>
+<li>Pokrój w plastry (~1 cm)</li>
+<li>Smaż / grilluj 2–3 min z każdej strony</li>
 </ul>
 <h3>Bagietka</h3>
 <ul>
-<li>Przekrój i lekko podpiecz  </li>
+<li>Przekrój i lekko podpiecz</li>
 </ul>
 <hr />
 <h2>🔧 Składanie kanapki</h2>
 <ol>
-<li>Bagietka (dół)  </li>
-<li>Cienka warstwa sosu  </li>
-<li>Rukola / sałata <em>(bariera dla wilgoci)</em>  </li>
-<li>Halloumi (ciepłe)  </li>
-<li>Szparagi  </li>
-<li>Karmelizowana cebula  </li>
-<li>Dodatki (np. ogórek / pestki)  </li>
-<li>Opcjonalnie: odrobina sosu  </li>
-<li>Bagietka (góra)  </li>
+<li>Bagietka (dół)</li>
+<li>Cienka warstwa sosu</li>
+<li>Rukola / sałata <em>(bariera dla wilgoci)</em></li>
+<li>Halloumi (ciepłe)</li>
+<li>Szparagi</li>
+<li>Karmelizowana cebula</li>
+<li>Dodatki (np. ogórek / pestki)</li>
+<li>Opcjonalnie: odrobina sosu</li>
+<li>Bagietka (góra)</li>
 </ol>
 <hr />
 <h2>⚖️ Wskazówki</h2>
 <ul>
-<li>Halloumi jest słone → dodaj kwas (cytryna / ogórek kiszony)  </li>
-<li>Cebula jest słodka → nie przesadzaj ze słodkim sosem  </li>
-<li>Rukola = świeżość + balans  </li>
-<li>Sos + rukola na dole = chrupiąca kanapka  </li>
+<li>Halloumi jest słone → dodaj kwas (cytryna / ogórek kiszony)</li>
+<li>Cebula jest słodka → nie przesadzaj ze słodkim sosem</li>
+<li>Rukola = świeżość + balans</li>
+<li>Sos + rukola na dole = chrupiąca kanapka</li>
 </ul>
 <hr />
 <h2>🔗 Powiązane</h2>
 <ul>
-<li>[[Sosy podstawowe]]</li>
-<li>[[Kanapki]]</li>
-<li>[[Warzywa sezonowe]]</li>
+<li><a href="index.html?q=Sosy%20podstawowe">Sosy podstawowe</a></li>
+<li><a href="index.html?q=Kanapki">Kanapki</a></li>
+<li><a href="index.html?q=Warzywa%20sezonowe">Warzywa sezonowe</a></li>
 </ul>
 <hr />
 </article>

@@ -5,7 +5,7 @@ tags: [kuchnia, przepis, makaron, tuńczyk, wysokobiałkowe, szybkie, dieta]
 czas: 20 min
 porcje: 1
 kcal: ~580
-białko: ~48 g
+białko: ~50 g
 ---
 # 🧾 Składniki
 
@@ -42,15 +42,6 @@ białko: ~48 g
 
 ---
 
-## ⚖️ Wskazówki
-
-- Tuńczyk w sosie własnym (nie w oleju) → mniej tłuszczu, więcej białka
-- Jogurt / skyr zamiast śmietany → białko zamiast tłuszczu
-- Woda z gotowania makaronu zagęszcza sos naturalnie
-- Pełnoziarnisty makaron = więcej błonnika, wolniejszy cukier
-
----
-
 ## 📊 Wartości odżywcze (szacunek, 1 porcja)
 
 | Składnik | Kcal | Białko | Tłuszcz | Węgle |
@@ -61,6 +52,15 @@ białko: ~48 g
 | Warzywa / czosnek | ~30 | 1 g | 0 g | 6 g |
 | Jogurt 2 łyżki | ~30 | 3 g | 0 g | 2 g |
 | **RAZEM** | **~580** | **~50 g** | **~13.5 g** | **~62 g** |
+
+---
+
+## ⚖️ Wskazówki
+
+- Tuńczyk w sosie własnym (nie w oleju) → mniej tłuszczu, więcej białka
+- Jogurt / skyr zamiast śmietany → białko zamiast tłuszczu
+- Woda z gotowania makaronu zagęszcza sos naturalnie
+- Pełnoziarnisty makaron = więcej błonnika, wolniejszy cukier
 
 ---
 

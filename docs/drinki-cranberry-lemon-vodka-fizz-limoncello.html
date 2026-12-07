@@ -260,7 +260,7 @@ footer a:hover { color: var(--accent); }
 <body class="cat-drinki">
 <header>
   <h1><a href="index.html">Moja kuchnia</a></h1>
-  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html'}">
+  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html?q='+encodeURIComponent(this.value)}">
 </header>
 <section class="recipe-header cat-drinki">
   <div class="inner">
@@ -271,70 +271,71 @@ footer a:hover { color: var(--accent); }
   </div>
 </section>
 <article class="recipe-body">
-<h2>🧾 Składniki</h2>
+<h1>🧾 Składniki</h1>
 <h3>Główne</h3>
 <ul>
-<li>40 ml wódki  </li>
-<li>15–20 ml limoncello  </li>
-<li>15 ml syropu żurawinowego  </li>
-<li>10–15 ml soku z cytryny  </li>
+<li>40 ml wódki</li>
+<li>15–20 ml limoncello</li>
+<li>15 ml syropu żurawinowego</li>
+<li>10–15 ml soku z cytryny</li>
 </ul>
 <h3>Dopełnienie</h3>
 <ul>
-<li>woda gazowana  </li>
-<li>lód (dużo)  </li>
+<li>woda gazowana</li>
+<li>lód (dużo)</li>
 </ul>
 <hr />
 <h2>🥣 Baza smakowa (opcjonalny shake)</h2>
 <ul>
-<li>wódka  </li>
-<li>limoncello  </li>
-<li>syrop żurawinowy  </li>
-<li>sok z cytryny  </li>
-<li>lód  </li>
+<li>wódka</li>
+<li>limoncello</li>
+<li>syrop żurawinowy</li>
+<li>sok z cytryny</li>
+<li>lód</li>
 </ul>
 <p><strong>Przygotowanie:</strong><br />
 - Wstrząśnij wszystkie składniki w shakerze lub słoiku<br />
-- Dzięki temu smak będzie bardziej „barowy” i gładki  </p>
+- Dzięki temu smak będzie bardziej „barowy” i gładki</p>
 <hr />
 <h2>👨‍🍳 Przygotowanie</h2>
 <h3>Szklanka</h3>
 <ul>
-<li>Napełnij wysoką szklankę lodem  </li>
+<li>Napełnij wysoką szklankę lodem</li>
 </ul>
 <h3>Drink</h3>
 <ul>
-<li>Wlej zawartość shakera <em>(lub składniki bez shake’a)</em>  </li>
-<li>Dopełnij wodą gazowaną  </li>
+<li>Wlej zawartość shakera <em>(lub składniki bez shake’a)</em></li>
+<li>Dopełnij wodą gazowaną</li>
 </ul>
 <h3>Wykończenie</h3>
 <ul>
-<li>Delikatnie zamieszaj (1–2 ruchy)  </li>
-<li>Dodaj kawałek cytryny  </li>
+<li>Delikatnie zamieszaj (1–2 ruchy)</li>
+<li>Dodaj kawałek cytryny</li>
 </ul>
 <hr />
 <h2>🔧 Budowa drinka (kluczowe)</h2>
 <ol>
-<li>Lód  </li>
-<li>Baza (wódka + limoncello + żurawina + cytryna)  </li>
-<li>Woda gazowana  </li>
-<li>Delikatne mieszanie  </li>
+<li>Lód</li>
+<li>Baza (wódka + limoncello + żurawina + cytryna)</li>
+<li>Woda gazowana</li>
+<li>Delikatne mieszanie</li>
 </ol>
 <hr />
 <h2>⚖️ Wskazówki</h2>
 <ul>
-<li>Limoncello jest słodkie → kontroluj ilość żurawiny  </li>
-<li>Cytryna daje balans → nie pomijaj  </li>
-<li>Dużo lodu = lepszy smak i świeżość  </li>
-<li>Wersja z shake → bardziej premium  </li>
+<li>Limoncello jest słodkie → kontroluj ilość żurawiny</li>
+<li>Cytryna daje balans → nie pomijaj</li>
+<li>Dużo lodu = lepszy smak i świeżość</li>
+<li>Wersja z shake → bardziej premium</li>
 </ul>
 <hr />
 <h2>🔗 Powiązane</h2>
 <ul>
-<li>[[Drinki klasyczne]]</li>
-<li>[[Cytrusy w kuchni]]</li>
-<li>[[Domowy bar]]</li>
+<li><a href="index.html?q=Drinki%20klasyczne">Drinki klasyczne</a></li>
+<li><a href="index.html?q=Cytrusy%20w%20kuchni">Cytrusy w kuchni</a></li>
+<li><a href="index.html?q=Domowy%20bar">Domowy bar</a></li>
 </ul>
+<hr />
 </article>
 <footer><a href="index.html">← Wróć do listy przepisów</a></footer>
 </body>

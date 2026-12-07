@@ -6,8 +6,10 @@ Wyjscie: katalog docs/ z index.html i stronami przepisow.
 """
 
 import re
-import shutil
+import html
 import json
+import unicodedata
+from urllib.parse import quote
 from pathlib import Path
 
 try:
@@ -71,6 +73,8 @@ FILTER_JS = """
   var activeFilters=new Set(['all']);
   function apply(){
     var q=search?search.value.toLowerCase().trim():'';
+    // proste ucinanie koncowki (Ciasta -> ciast, Desery -> deser), zeby linki [[...]] trafialy w tagi
+    if(q.length>4)q=q.slice(0,-1);
     var visible=0;
     grid.querySelectorAll('.card').forEach(function(card){
       var cat=card.dataset.cat;
@@ -106,9 +110,37 @@ FILTER_JS = """
       apply();
     });
   });
-  if(search)search.addEventListener('input',apply);
+  if(search){
+    search.addEventListener('input',apply);
+    var q=new URLSearchParams(window.location.search).get('q');
+    if(q){search.value=q;apply();}
+  }
 })();
 """
+
+
+def ascii_slug(text):
+    """Polskie znaki -> ASCII, reszta na myslniki (bezpieczne adresy URL)."""
+    text = text.lower().replace("ł", "l")
+    text = unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode()
+    return re.sub(r"[^a-z0-9]+", "-", text).strip("-")
+
+
+def plural_przepis(n):
+    if n == 1:
+        return "przepis"
+    if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14):
+        return "przepisy"
+    return "przepisów"
+
+
+def wikilinks(body):
+    """[[Nazwa]] z Obsidiana -> link do wyszukiwarki na stronie glownej."""
+    return re.sub(
+        r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]",
+        lambda m: f"[{m.group(2) or m.group(1)}](index.html?q={quote(m.group(1).strip())})",
+        body,
+    )
 
 
 def cat_css(cat):
@@ -132,15 +164,14 @@ def parse_recipe(path, category):
                 frontmatter = {}
             body = parts[2].strip()
     md = markdown.Markdown(extensions=["tables", "nl2br"])
-    html_body = md.convert(body)
-    slug = re.sub(r"[^\w\-]", "-", path.stem.lower())
-    slug = re.sub(r"-+", "-", slug).strip("-")
+    html_body = md.convert(wikilinks(body))
+    slug = ascii_slug(path.stem)
     tags = frontmatter.get("tags", [])
     if isinstance(tags, str):
         tags = [t.strip() for t in tags.strip("[]").split(",")]
-    tags = [str(t).strip() for t in tags]
+    tags = [html.escape(str(t).strip()) for t in tags]
     return {
-        "title":    frontmatter.get("title", path.stem),
+        "title":    html.escape(str(frontmatter.get("title", path.stem))),
         "category": category,
         "tags":     tags,
         "czas":     str(frontmatter.get("czas", "") or ""),
@@ -148,7 +179,7 @@ def parse_recipe(path, category):
         "kcal":     str(frontmatter.get("kcal", "") or ""),
         "bialko":   str(frontmatter.get("białko", "") or ""),
         "body":     html_body,
-        "filename": f"{category}-{slug}.html",
+        "filename": f"{ascii_slug(category)}-{slug}.html",
     }
 
 
@@ -205,10 +236,10 @@ def build_index(recipes):
             f'<span class="tag">{t}</span>'
             for t in r["tags"] if t and t not in SKIP_TAGS
         )
-        data_tags = json.dumps(r["tags"], ensure_ascii=False)
+        data_tags = html.escape(json.dumps(r["tags"], ensure_ascii=False))
         cards.append(
             f'<a class="card {css}" href="{r["filename"]}"'
-            f' data-cat="{cat}" data-tags=\'{data_tags}\''
+            f' data-cat="{cat}" data-tags="{data_tags}"'
             f' data-title="{r["title"].lower()}">'
             f'<div class="card-image"><span class="emoji">{emoji}</span>{badge_time}</div>'
             f'<div class="card-body">'
@@ -241,7 +272,7 @@ def build_index(recipes):
         "</header>",
         '<div class="container">',
         '  <section class="hero">',
-        f'    <div class="eyebrow">&#x2605; MOJA BIBLIOTEKA &middot; {n} PRZEPISÓW</div>',
+        f'    <div class="eyebrow">&#x2605; MOJA BIBLIOTEKA &middot; {n} {plural_przepis(n).upper()}</div>',
         '    <h2>Co dziś <em>gotujesz</em>?</h2>',
         '    <p>Sprawdzone przepisy z mojej kuchni. Wybierz kategorię, filtruj po tagach albo wpisz coś w wyszukiwarce.</p>',
         '  </section>',
@@ -256,7 +287,7 @@ def build_index(recipes):
         '  </div>',
         '  <div class="empty" id="empty" style="display:none">Brak przepisów pasujących do filtrów.</div>',
         '</div>',
-        f'<footer>{n} przepisów &middot; zbudowano <span>statycznie</span> z plików Markdown</footer>',
+        f'<footer>{n} {plural_przepis(n)} &middot; zbudowano <span>statycznie</span> z plików Markdown</footer>',
         f'<script>{FILTER_JS}</script>',
         "</body>",
         "</html>",
@@ -302,7 +333,7 @@ def build_recipe_page(recipe):
         "<header>",
         f'  <h1><a href="index.html">{SITE_TITLE}</a></h1>',
         '  <input id="search" type="search" placeholder="Szukaj przepisu…"'
-        "   onkeydown=\"if(event.key==='Enter'){window.location='index.html'}\">",
+        "   onkeydown=\"if(event.key==='Enter'){window.location='index.html?q='+encodeURIComponent(this.value)}\">",
         "</header>",
         f'<section class="recipe-header {css}">',
         '  <div class="inner">',

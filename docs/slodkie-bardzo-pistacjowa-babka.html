@@ -260,7 +260,7 @@ footer a:hover { color: var(--accent); }
 <body class="cat-slodkie">
 <header>
   <h1><a href="index.html">Moja kuchnia</a></h1>
-  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html'}">
+  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html?q='+encodeURIComponent(this.value)}">
 </header>
 <section class="recipe-header cat-slodkie">
   <div class="inner">
@@ -277,12 +277,12 @@ footer a:hover { color: var(--accent); }
 <li>2 szklanki (260 g) obranych niesolonych pistacji (u mnie prażone) + do dekoracji</li>
 <li>1 ½ szklanki (200 g) mąki pszennej + do obsypania formy</li>
 <li>1 ½ łyżeczki proszku do pieczenia</li>
-<li>1 łyżeczki soli morskiej drobnoziarnistej lub ½ łyżeczki soli stołowej</li>
+<li>1 łyżeczka soli morskiej drobnoziarnistej lub ½ łyżeczki soli stołowej</li>
 <li>6 dużych jajek, w temperaturze pokojowej</li>
 <li>1 ¼ szklanki (250 g) cukru</li>
 <li>1 łyżeczka pasty waniliowej</li>
 <li>½ łyżeczki naturalnego ekstraktu migdałowego (nie aromatu!)</li>
-<li>150 masła, stopionego i ostudzonego + miękkie masło do wysmarowania formy</li>
+<li>150 g masła, stopionego i ostudzonego + miękkie masło do wysmarowania formy</li>
 <li>¼ szklanki (60 g) oleju rzepakowego</li>
 <li>200 g malin, świeżych lub mrożonych</li>
 </ul>
@@ -308,14 +308,14 @@ footer a:hover { color: var(--accent); }
 <li>Babka będzie równie dobrze smakować w wersji migdałowej</li>
 <li>Surowe pistacje zastąp płatkami migdałowymi</li>
 <li>W polewie pastę pistacjową zastąp ½ łyżeczki naturalnego ekstraktu migdałowego</li>
-<li>Jeszcze lepiej smakuje na następny dzień, gdy smak pistacji wybrzmiewamy</li>
+<li>Jeszcze lepiej smakuje na następny dzień, gdy smak pistacji wybrzmiewa</li>
 </ul>
 <hr />
 <h2>🔗 Powiązane</h2>
 <ul>
-<li>[[Ciasta]]</li>
-<li>[[Desery]]</li>
-<li>[[Pistacje]]</li>
+<li><a href="index.html?q=Ciasta">Ciasta</a></li>
+<li><a href="index.html?q=Desery">Desery</a></li>
+<li><a href="index.html?q=Pistacje">Pistacje</a></li>
 </ul>
 <hr />
 </article>
