@@ -12,12 +12,12 @@ porcje: 10-12
 - 2 szklanki (260 g) obranych niesolonych pistacji (u mnie prażone) + do dekoracji
 - 1 ½ szklanki (200 g) mąki pszennej + do obsypania formy
 - 1 ½ łyżeczki proszku do pieczenia
-- 1 łyżeczki soli morskiej drobnoziarnistej lub ½ łyżeczki soli stołowej
+- 1 łyżeczka soli morskiej drobnoziarnistej lub ½ łyżeczki soli stołowej
 - 6 dużych jajek, w temperaturze pokojowej
 - 1 ¼ szklanki (250 g) cukru
 - 1 łyżeczka pasty waniliowej
 - ½ łyżeczki naturalnego ekstraktu migdałowego (nie aromatu!)
-- 150 masła, stopionego i ostudzonego + miękkie masło do wysmarowania formy
+- 150 g masła, stopionego i ostudzonego + miękkie masło do wysmarowania formy
 - ¼ szklanki (60 g) oleju rzepakowego
 - 200 g malin, świeżych lub mrożonych
 
@@ -44,7 +44,7 @@ porcje: 10-12
 - Babka będzie równie dobrze smakować w wersji migdałowej
 - Surowe pistacje zastąp płatkami migdałowymi
 - W polewie pastę pistacjową zastąp ½ łyżeczki naturalnego ekstraktu migdałowego
-- Jeszcze lepiej smakuje na następny dzień, gdy smak pistacji wybrzmiewamy
+- Jeszcze lepiej smakuje na następny dzień, gdy smak pistacji wybrzmiewa
 
 ---
 

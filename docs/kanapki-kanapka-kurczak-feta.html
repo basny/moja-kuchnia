@@ -260,7 +260,7 @@ footer a:hover { color: var(--accent); }
 <body class="cat-kanapki">
 <header>
   <h1><a href="index.html">Moja kuchnia</a></h1>
-  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html'}">
+  <input id="search" type="search" placeholder="Szukaj przepisu…"   onkeydown="if(event.key==='Enter'){window.location='index.html?q='+encodeURIComponent(this.value)}">
 </header>
 <section class="recipe-header cat-kanapki">
   <div class="inner">
@@ -371,10 +371,10 @@ footer a:hover { color: var(--accent); }
 <hr />
 <h2>🔗 Powiązane</h2>
 <ul>
-<li>[[Kanapki]]</li>
-<li>[[Wysokobiałkowe]]</li>
-<li>[[Szybkie kolacje]]</li>
-<li>[[Redukcja]]</li>
+<li><a href="index.html?q=Kanapki">Kanapki</a></li>
+<li><a href="index.html?q=Wysokobia%C5%82kowe">Wysokobiałkowe</a></li>
+<li><a href="index.html?q=Szybkie%20kolacje">Szybkie kolacje</a></li>
+<li><a href="index.html?q=Redukcja">Redukcja</a></li>
 </ul>
 <hr />
 </article>

@@ -6,6 +6,7 @@ on:
     paths:
       - "**/*.md"
       - "build.py"
+      - "docs_style.css"
       - ".github/workflows/build.yml"
   workflow_dispatch:   # uruchom ręcznie z panelu GitHub
 
