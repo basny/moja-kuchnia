@@ -21,11 +21,12 @@ porcje: 6
 - oliwa, pieprz, pęczek natki, 2 cytryny
 - sól: **nie do ryby**, tylko ewentualnie do sosu po spróbowaniu
 
-### Sałatka: fenkuł, pomarańcza, rukola (4 osoby)
-- 1 duży fenkuł, jak najcieniej (mandolina)
-- 2 pomarańcze, obrane na żywo, w plastry (sok z obierania zachowaj)
+### Sałatka: rukola, pomarańcza, ogórek (4 osoby, tylko na dziś)
 - 100 g rukoli
+- 2 pomarańcze, obrane na żywo, w plastry (sok z obierania zachowaj)
+- 1 ogórek, w cienkie półplasterki
 - ½ czerwonej cebuli, cienko
+- 40 g płatków migdałów, uprażonych na suchej patelni
 - dressing: 3 łyżki oliwy, 1 łyżka soku z cytryny, sok z pomarańczy, szczypta soli, pieprz
 
 ---
@@ -46,8 +47,8 @@ porcje: 6
 4. Natka, sok z cytryny, cząstki cytryny do podania.
 
 ### Sałatka
-1. Fenkuł, pomarańcza, cebula, rukola na półmisek.
-2. Polej dressingiem tuż przed podaniem.
+1. Rukola, pomarańcza, ogórek, cebula na półmisek.
+2. Polej dressingiem tuż przed podaniem, posyp migdałami.
 
 ---
 
