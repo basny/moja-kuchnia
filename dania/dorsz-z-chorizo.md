@@ -1,0 +1,68 @@
+---
+title: Zapiekany dorsz z chorizo i pomidorkami
+type: przepis
+tags: [kuchnia, przepis, dania, ryba, dorsz, chorizo, hiszpański, jednogarnkowe, obiad]
+czas: 40 min
+porcje: 6
+---
+
+# 🧾 Składniki
+
+### Główne (6 porcji: 4 dziś + 2 na jutro)
+- 6 filetów dorsza po ok. 170 g (ok. 1 kg), bez skóry
+- 250 g chorizo (wędzonego, do smażenia), w kostkę lub półplasterki
+- 750 g pomidorków koktajlowych
+- 5 szalotek, w piórka
+- 5 ząbków czosnku, w plasterki
+- 150 ml białego wytrawnego wina (albo fino sherry)
+- 2 puszki ciecierzycy lub fasoli maślanej (po 400 g), odsączone
+- garść oliwek (ok. 100 g), opcjonalnie
+- 1 łyżeczka wędzonej papryki, opcjonalnie
+- oliwa, pieprz, pęczek natki, 2 cytryny
+- sól: **nie do ryby**, tylko ewentualnie do sosu po spróbowaniu
+
+### Sałatka: fenkuł, pomarańcza, rukola (4 osoby)
+- 1 duży fenkuł, jak najcieniej (mandolina)
+- 2 pomarańcze, obrane na żywo, w plastry (sok z obierania zachowaj)
+- 100 g rukoli
+- ½ czerwonej cebuli, cienko
+- dressing: 3 łyżki oliwy, 1 łyżka soku z cytryny, sok z pomarańczy, szczypta soli, pieprz
+
+---
+
+## 👨‍🍳 Przygotowanie
+
+### Baza
+1. Piekarnik 200°C (góra–dół). Duża brytfanna ok. 30×40 cm albo dwa naczynia.
+2. Chorizo na suchej, dużej patelni 4–5 min, aż puści czerwony tłuszcz.
+3. Szalotka 3 min, czosnek (i papryka) 1 min.
+4. Pomidorki (część nakłuj) i ciecierzyca, 3–4 min. Wino, odparuj 2 min. Oliwki.
+5. Przełóż do brytfanny.
+
+### Ryba
+1. Dorsza osusz, natrzyj oliwą, dopraw tylko pieprzem.
+2. Ułóż **4 filety** na sosie, zostaw miejsce bez ryby na porcję na jutro.
+3. Piecz 12–15 min, aż ryba się rozwarstwia.
+4. Natka, sok z cytryny, cząstki cytryny do podania.
+
+### Sałatka
+1. Fenkuł, pomarańcza, cebula, rukola na półmisek.
+2. Polej dressingiem tuż przed podaniem.
+
+---
+
+## ⚖️ Wskazówki
+
+- **Porcja na jutro:** najlepiej odłóż 2 surowe filety (lodówka, max 1 dzień) i ⅓ sosu z ciecierzycą. Jutro: sos do naczynia, ryba na wierzch, 200°C przez 15 min. Smakuje jak świeże.
+- Jeśli pieczesz wszystko dziś: resztę przechowuj w lodówce pod przykryciem, odgrzewaj w 150°C pod folią ok. 10–12 min. Nie w mikrofali na pełnej mocy, ryba się wysuszy.
+- Chorizo i oliwki są słone, dlatego ryby się nie soli. Sos spróbuj na końcu.
+- Dodatki: chrupiące pieczywo do sosu albo pieczone młode ziemniaki.
+- Wino do picia: Albariño albo Verdejo.
+
+---
+
+## 🔗 Powiązane
+- [[Ryby]]
+- [[Dania jednogarnkowe]]
+
+---
