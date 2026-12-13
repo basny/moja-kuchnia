@@ -21,13 +21,14 @@ porcje: 6
 - oliwa, pieprz, pęczek natki, 2 cytryny
 - sól: **nie do ryby**, tylko ewentualnie do sosu po spróbowaniu
 
-### Sałatka: rukola, pomarańcza, ogórek (4 osoby, tylko na dziś)
+### Sałatka: rukola, pomarańcza, seler naciowy (4 osoby, tylko na dziś)
 - 100 g rukoli
 - 2 pomarańcze, obrane na żywo, w plastry (sok z obierania zachowaj)
-- 1 ogórek, w cienkie półplasterki
+- 3 łodygi selera naciowego, cienko w poprzek (listki też)
+- ½ ogórka, w cienkie półplasterki (opcjonalnie)
 - ½ czerwonej cebuli, cienko
 - 40 g płatków migdałów, uprażonych na suchej patelni
-- dressing: 3 łyżki oliwy, 1 łyżka soku z cytryny, sok z pomarańczy, szczypta soli, pieprz
+- dressing: 3 łyżki oliwy, 1 łyżka soku z cytryny, sok z pomarańczy, ½ łyżeczki miodu, szczypta soli, pieprz, opcjonalnie szczypta rozgniecionych nasion kopru włoskiego
 
 ---
 
@@ -46,8 +47,12 @@ porcje: 6
 3. Piecz 12–15 min, aż ryba się rozwarstwia.
 4. Natka, sok z cytryny, cząstki cytryny do podania.
 
+### Ziemniaki (dodatek)
+1. 1,5 kg młodych ziemniaków przekrój na pół, oliwa, pieprz, szczypta soli, rozmaryn.
+2. Piecz w 200°C ok. 35–40 min, wstaw przed rybą (ryba dochodzi w ostatnich 15 min).
+
 ### Sałatka
-1. Rukola, pomarańcza, ogórek, cebula na półmisek.
+1. Rukola, pomarańcza, seler, ogórek, cebula na półmisek.
 2. Polej dressingiem tuż przed podaniem, posyp migdałami.
 
 ---
@@ -57,7 +62,7 @@ porcje: 6
 - **Porcja na jutro:** najlepiej odłóż 2 surowe filety (lodówka, max 1 dzień) i ⅓ sosu z ciecierzycą. Jutro: sos do naczynia, ryba na wierzch, 200°C przez 15 min. Smakuje jak świeże.
 - Jeśli pieczesz wszystko dziś: resztę przechowuj w lodówce pod przykryciem, odgrzewaj w 150°C pod folią ok. 10–12 min. Nie w mikrofali na pełnej mocy, ryba się wysuszy.
 - Chorizo i oliwki są słone, dlatego ryby się nie soli. Sos spróbuj na końcu.
-- Dodatki: chrupiące pieczywo do sosu albo pieczone młode ziemniaki.
+- Dodatki: pieczone ziemniaki (wyżej, 1,5 kg = 6 porcji) albo chrupiące pieczywo do sosu.
 - Wino do picia: Albariño albo Verdejo.
 
 ---
