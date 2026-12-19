@@ -166,9 +166,11 @@ a { color: inherit; }
 }
 .row .time {
   font-family: var(--sans); font-stretch: 75%; font-weight: 700;
-  font-size: 1.05rem; white-space: nowrap;
+  font-size: 1.05rem;
+  max-width: 16rem; text-align: right;
   font-variant-numeric: tabular-nums;
 }
+.row > * { min-width: 0; overflow-wrap: break-word; }
 .row .row-meta { grid-column: 2 / 4; color: var(--ink-2); font-weight: 500; }
 .row .row-meta b { color: var(--ink); font-weight: 700; }
 .empty { padding: 2rem var(--pad); font-style: italic; }
@@ -304,7 +306,7 @@ footer a { text-decoration: none; color: var(--ink); }
   body { font-size: 1.125rem; }
   .row { grid-template-columns: 2.4rem 1fr; padding-block: .9rem; }
   .row .no { font-size: 1.9rem; }
-  .row .time { grid-column: 2; grid-row: 2; }
+  .row .time { grid-column: 2; grid-row: 2; max-width: none; text-align: left; }
   .row .row-meta { grid-column: 2; }
   .topbar input { width: 42vw; }
   .stats { grid-template-columns: repeat(auto-fit, minmax(4.4rem, 1fr)); }
@@ -312,6 +314,7 @@ footer a { text-decoration: none; color: var(--ink); }
   .stat + .stat { padding-left: .6rem; }
   .stat .num { font-size: 1.7rem; }
   .stat .lbl { font-size: .7rem; letter-spacing: .03em; }
+  .section table { display: block; overflow-x: auto; font-size: .85rem; }
 }
 
 @media print {
@@ -320,6 +323,20 @@ footer a { text-decoration: none; color: var(--ink); }
   .recipe { grid-template-columns: 16rem 1fr; }
   .ingredients { position: static; max-height: none; }
 }
+
+/* ── długie opisy w kafelkach, wstęp, źródło ─────────────────────────────── */
+.stat-long { grid-column: 1 / -1; }
+.stat-long + .stat, .stat + .stat-long { border-left: 0; padding-left: 0; }
+.stat-long:not(:first-child) { border-top: 1px solid var(--hair); }
+.stat-long .num {
+  font-size: 1.25rem; font-stretch: 75%; font-weight: 700; line-height: 1.2;
+  text-wrap: balance;
+}
+.intro { max-width: 40rem; padding: 1.1rem 0 0; font-size: 1.05em; }
+.intro p + p, .intro ul { margin-top: .5rem; }
+.intro ul { padding-left: 1.2rem; }
+.source { display: inline-block; margin-top: .9rem; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hair); }
+.source:hover { color: var(--cobalt); border-color: var(--cobalt); }
 </style>
 </head>
 <body>
@@ -328,16 +345,15 @@ footer a { text-decoration: none; color: var(--ink); }
   <a href="index.html" class="back">← Spis treści</a>
   <div class="eyebrow label">Dania</div>
   <h1>Świąteczna tarta ze szpinakiem, kozim serem, orzechami i żurawiną</h1>
-  <div class="stats"><div class="stat"><span class="num">1 h 30 (w tym 30 chłodzenia)<small>min</small></span><span class="lbl">czas</span></div><div class="stat"><span class="num">8</span><span class="lbl">porcji</span></div></div>
+  <div class="stats"><div class="stat stat-long"><span class="num">1 h 30 min (w tym 30 min chłodzenia)</span><span class="lbl">czas</span></div><div class="stat"><span class="num">8</span><span class="lbl">porcje</span></div></div>
+  <div class="intro"><blockquote>
+<p>🎄 <strong>Menu świąteczne 2026, pozycja 1</strong></p>
+</blockquote></div>
+
   <div class="tools"><button class="tool-btn" id="wake" aria-pressed="false">Ekran nie gaśnie</button><button class="tool-btn" id="reset">Wyczyść odhaczone</button></div>
 </header>
 <main class="recipe">
-
-<div class="method"><section class="section "><blockquote>
-<p>🎄 <strong>Menu świąteczne 2026, pozycja 1</strong></p>
-</blockquote>
-<h1>🧾 Składniki</h1>
-<h3>Spód (forma 26–28 cm)</h3>
+<aside class="ingredients"><section class="section "><h2 class="section-title">Składniki</h2><h3>Spód (forma 26–28 cm)</h3>
 <ul>
 <li>250 g mąki pszennej</li>
 <li>125 g zimnego masła, w kostkę</li>
@@ -361,7 +377,8 @@ footer a { text-decoration: none; color: var(--ink); }
 <li>200 ml śmietanki 30%</li>
 <li>pieprz, szczypta gałki muszkatołowej</li>
 <li>sól: <strong>oszczędnie</strong>, bo kozi ser jest słony</li>
-</ul></section><section class="section "><h2 class="section-title">Przygotowanie</h2><h3>Spód</h3>
+</ul></section></aside>
+<div class="method"><section class="section "><h2 class="section-title">Przygotowanie</h2><h3>Spód</h3>
 <ol>
 <li>Mąkę, sól i masło posiekaj albo rozetrzyj palcami na kruszonkę. Dodaj żółtko i wodę, szybko zagnieć.</li>
 <li>Owiń folią i schłodź 30 min.</li>
