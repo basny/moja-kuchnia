@@ -22,7 +22,6 @@ kcal: ~105
 - 60 g bardzo miękkiego masła
 - 70 g brązowego cukru
 - 2 łyżki cynamonu
-- 1 łyżka mąki
 - ½ łyżeczki wanilii
 - szczypta soli
 
@@ -47,7 +46,7 @@ kcal: ~105
 4. Przykryj i odstaw do podwojenia objętości, 60–75 min.
 
 ### Pasta cynamonowa
-1. Utrzyj masło z cukrem, cynamonem, mąką, wanilią i solą na gładką, smarowną pastę.
+1. Utrzyj masło z cukrem, cynamonem, wanilią i solą na gładką, smarowną pastę.
 
 ### Formowanie
 1. Rozwałkuj ciasto na długi, wąski pas 60×20 cm.
