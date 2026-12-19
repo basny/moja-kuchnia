@@ -4,18 +4,18 @@ type: przepis
 tags: [kuchnia, przepis, słodkie, drożdżowe, cynamon, deser]
 czas: 150 min
 porcje: 30 (ok. 23 g ciasta/szt.)
-kcal: ~115
+kcal: ~120
 ---
 
 # 🧾 Składniki
 
 ### Ciasto maślane
 - 350 g mąki pszennej (typ 450–550)
-- 140 ml ciepłego mleka
+- 160 ml maślanki *(podgrzanej do letniej, ok. 37°C)*
 - 7 g suchych drożdży *(lub 20 g świeżych)*
 - 45 g cukru
 - 1 jajko + 1 żółtko
-- 90 g bardzo miękkiego masła 82%
+- 100 g bardzo miękkiego masła 82%
 - 5 g soli
 
 ### Pasta cynamonowa
@@ -34,14 +34,14 @@ kcal: ~115
 - szczypta soli
 
 ### Do pieczenia
-- 20 g roztopionego masła *(do formy i posmarowania)*
+- 30 g roztopionego masła *(do formy, przed i po pieczeniu)*
 
 ---
 
 ## 👨‍🍳 Przygotowanie
 
 ### Ciasto
-1. Wymieszaj ciepłe mleko z drożdżami i łyżką cukru, odstaw na 5 min.
+1. Wymieszaj letnią maślankę z drożdżami i łyżką cukru, odstaw na 5 min.
 2. Dodaj mąkę, resztę cukru, jajko, żółtko i sól. Wyrabiaj 5 min.
 3. Dodawaj masło po łyżce, wyrabiając aż każda porcja się wchłonie. Wyrabiaj jeszcze 5–8 min, aż ciasto będzie gładkie, elastyczne i odchodzi od miski.
 4. Przykryj i odstaw do podwojenia objętości, 60–75 min.
@@ -59,7 +59,7 @@ kcal: ~115
 ### Pieczenie
 1. Posmaruj wierzchy roztopionym masłem.
 2. Piecz 12–14 min w 180°C (góra-dół), aż się zezłocą.
-3. Studź 10 min.
+3. Od razu posmaruj resztą roztopionego masła i studź 10 min.
 
 ### Polewa
 1. Utrzyj masło na gładko, dodaj cukier puder, potem zimny serek, wanilię i sól. Ucieraj tylko do połączenia.
@@ -71,6 +71,7 @@ kcal: ~115
 
 - Szybsze rośnięcie: nagrzej piekarnik do 50°C, wyłącz i wstaw ciasto.
 - Pasta (zamiast posypki) nie wycieka i daje wilgotne, kleiste warstwy.
+- Maślanka daje miękki, delikatny miękisz i lekko kwaskową nutę, która równoważy słodycz. Nie przegrzewaj jej, bo się zważy (lekkie zwarzenie nie szkodzi).
 - Masło do ciasta dodawaj powoli, wtedy ciasto będzie maślane, ale nie tłuste.
 - Na wieczór przed: uformowane cynamonki trzymaj noc w lodówce, rano daj im 45 min w cieple i piecz.
 - Potrzebujesz dokładnie 20? Krój plastry po 3 cm – będą węższe, ale wyższe (~35 g, piecz 15–18 min).
