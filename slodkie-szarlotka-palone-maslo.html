@@ -20,7 +20,6 @@
   --hair:   #d6d6d0;
   --cobalt: #1b3fb4;
   --cobalt-ink: #ffffff;
-  --mark:   #fff27a;          /* zakreślacz: bieżący krok */
   --sans: 'Archivo', 'Arial Narrow', system-ui, sans-serif;
   --serif: 'Literata', Georgia, serif;
   --pad: clamp(1rem, 4vw, 3rem);
@@ -35,7 +34,6 @@
     --hair:   #2b2f40;
     --cobalt: #8aa0ff;
     --cobalt-ink: #0d0f17;
-    --mark:   #3a3570;
   }
 }
 
@@ -262,24 +260,7 @@ a { color: inherit; }
 .ingredients li.done { color: var(--ink-2); text-decoration: line-through; text-decoration-color: var(--cobalt); }
 .ingredients li.done::before { background: var(--cobalt); border-color: var(--cobalt); }
 
-/* kroki: duże numery, dotknij kroku = „jestem tutaj” */
-.method ol { counter-reset: step; }
-.method ol li {
-  counter-increment: step;
-  display: grid; grid-template-columns: 2.6rem 1fr; gap: .8rem;
-  padding: .6rem .4rem .6rem 0;
-  cursor: pointer;
-  -webkit-tap-highlight-color: transparent;
-}
-.method ol li::before {
-  content: counter(step, decimal-leading-zero);
-  font-family: var(--sans); font-stretch: 62%; font-weight: 800;
-  font-size: 1.9rem; line-height: 1; color: var(--cobalt);
-  font-variant-numeric: tabular-nums;
-}
-.method ol li.current { background: var(--mark); box-shadow: -.5rem 0 0 var(--mark); }
-.method ol li.past { color: var(--ink-2); }
-.method ol li.past::before { color: var(--hair); }
+/* kroki: zob. sekcja „KROKI” niżej */
 .method ul li { padding: .3rem 0 .3rem 1.4rem; position: relative; }
 .method ul li::before { content: '—'; position: absolute; left: 0; color: var(--cobalt); }
 
@@ -337,6 +318,170 @@ footer a { text-decoration: none; color: var(--ink); }
 .intro ul { padding-left: 1.2rem; }
 .source { display: inline-block; margin-top: .9rem; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hair); }
 .source:hover { color: var(--cobalt); border-color: var(--cobalt); }
+
+/* ==========================================================================
+   Szlif 2026-12-19: kroki, nagłówek, składniki, spis, wzór, tryb ciemny
+   ========================================================================== */
+/* 1 ── KROKI: naprawa + czytelność z odległości ───────────────────────── */
+.method .section { counter-reset: step; }          /* numeracja ciągła przez fazy */
+.method ol { counter-reset: none; }
+.method ol li {
+  counter-increment: step;
+  display: block; position: relative;
+  padding: .8rem .75rem .85rem 3.25rem;
+  margin-inline: -.75rem 0;
+  font-size: 1.1875rem; line-height: 1.5;
+  border-top: 1px solid var(--hair);
+}
+.method ol li:first-child { border-top: 0; }
+.method ol li::before {
+  content: counter(step, decimal-leading-zero);
+  position: absolute; left: .75rem; top: .85rem;
+  width: 2.1rem; text-align: center;
+  font-family: var(--sans); font-stretch: 62%; font-weight: 800;
+  font-size: 1.75rem; line-height: 1.1; padding-top: .05em;
+  color: var(--cobalt); font-variant-numeric: tabular-nums;
+}
+.method ol li > strong.lead {
+  font-family: var(--sans); font-stretch: 78%; font-weight: 750;
+  text-transform: uppercase; letter-spacing: .03em; font-size: .86em;
+}
+.method ol li.current { background: var(--sheet); box-shadow: inset 4px 0 0 var(--cobalt); }
+.method ol li.current::before { background: var(--cobalt); color: var(--cobalt-ink); }
+.method ol li.past { color: var(--ink-2); }
+.method ol li.past::before { color: var(--ink-2); opacity: .45; }
+
+/* 2 ── STATYSTYKI: długie wartości → tabelka „etykieta | wartość” ──────── */
+.stats:has(.stat-long) { display: block; }
+.stats:has(.stat-long) .stat {
+  display: grid; grid-template-columns: 5.25rem 1fr; align-items: baseline;
+  gap: 0 .75rem; padding: .6rem 0; border: 0;
+}
+.stats:has(.stat-long) .stat + .stat { border-top: 1px solid var(--hair); padding-left: 0; }
+.stats:has(.stat-long) .lbl { grid-area: 1 / 1; }
+.stats:has(.stat-long) .num {
+  grid-area: 1 / 2;
+  font-size: 1.375rem; font-stretch: 72%; font-weight: 700; line-height: 1.15;
+  text-wrap: balance;
+}
+.stats:has(.stat-long) .num small { font-size: .7em; }
+
+/* 3 ── SKŁADNIKI: pełna szerokość na telefonie, duże pola, bez przekreśleń */
+.ingredients li {
+  padding: .6rem 0 .6rem 2.1rem; min-height: 2.9rem;
+  line-height: 1.38; border-bottom: 1px solid var(--hair);
+}
+.ingredients li:last-child { border-bottom: 0; }
+.ingredients li::before {
+  top: .78rem; width: 1.2rem; height: 1.2rem; border: 2px solid var(--ink);
+}
+:root { --ink-3: #8b8b86; }
+.ingredients li.done { color: var(--ink-3); text-decoration: none; }
+.ingredients li.done::before { background: var(--cobalt); border-color: var(--cobalt); }
+.ingredients li.done::after {
+  content: ''; position: absolute; left: .42rem; top: .93rem;
+  width: .35rem; height: .62rem;
+  border: solid var(--cobalt-ink); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg);
+}
+.section h3 {
+  font-stretch: 75%; font-weight: 700; font-size: 1rem;
+  text-transform: uppercase; letter-spacing: .04em;
+  margin: 1.5rem 0 .25rem; color: var(--cobalt);
+}
+.section-title + h3 { margin-top: .6rem; }
+
+/* 4 ── NAGŁÓWEK PRZEPISU ──────────────────────────────────────────────── */
+.recipe-head .eyebrow { margin-top: 1rem; }
+.recipe-head h1 {
+  font-stretch: 62%; font-weight: 800;
+  font-size: clamp(2.75rem, 11.5vw, 4.75rem); line-height: .95;
+  max-width: 24ch; text-wrap: balance; margin: .35rem 0 1.25rem;
+}
+.stat .num { font-size: 2.6rem; }
+.tools { gap: .5rem; }
+.tool-btn { min-height: 48px; }
+
+/* 5 ── WINIETA: tytuł na całą szerokość ───────────────────────────────── */
+.masthead h1 { font-size: clamp(4.2rem, 27.5vw, 22rem); line-height: .8; letter-spacing: -.015em; }
+.masthead .lede { padding-bottom: 1.25rem; }
+
+/* 6 ── SPIS: tytuł dominuje, czas schodzi do metadanych ───────────────── */
+.row { padding-block: 1rem 1.1rem; gap: .25rem 1rem; }
+.row h2 { font-stretch: 72%; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.02; }
+.row .time { font-stretch: 85%; font-weight: 600; font-size: .95rem; color: var(--cobalt); }
+.row .row-meta { font-size: .74rem; }
+
+/* 7 ── WZÓR: ostrzejszy „pawie oczko”, stały kobalt w obu trybach ─────── */
+.pattern, footer::before {
+  height: 24px; border: 0;
+  background: #1b3fb4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cg fill='%23fff'%3E%3Ccircle cx='12' cy='12' r='7.5'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='24' cy='0' r='2'/%3E%3Ccircle cx='0' cy='24' r='2'/%3E%3Ccircle cx='24' cy='24' r='2'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='5' fill='%231b3fb4'/%3E%3Ccircle cx='12' cy='12' r='2' fill='%23fff'/%3E%3C/svg%3E") 0 0 / 24px 24px repeat-x;
+}
+
+/* 8 ── PASEK GÓRNY + STOPKA ───────────────────────────────────────────── */
+.topbar { padding-block: .55rem; min-height: 3rem; }
+.topbar .home { font-stretch: 125%; font-weight: 800; letter-spacing: .04em; font-size: .8rem; }
+.topbar input { border-bottom-width: 1px; font-size: 1rem; }
+.topbar input:focus { border-bottom-width: 2px; }
+footer { position: relative; border-top: 0; padding-top: 2.4rem; margin-top: 1rem; }
+footer::before { content: ''; position: absolute; inset: 0 0 auto 0; }
+
+/* 9 ── TELEFON ────────────────────────────────────────────────────────── */
+@media (max-width: 600px) {
+  .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; white-space: nowrap; }
+  .filters::-webkit-scrollbar { display: none; }
+  .filters .label { position: sticky; left: 0; background: var(--paper); padding-right: .5rem; }
+  .row { grid-template-columns: 2.1rem 1fr; gap: .2rem .85rem; }
+  .row .no { font-size: 1.75rem; }
+  .ingredients {
+    margin-inline: calc(-1 * var(--pad)); padding-inline: var(--pad);
+    border-inline: 0;
+  }
+  .tool-btn { flex: 1 1 0; font-size: .74rem; }
+  .stat .num { font-size: 2.1rem; }
+  .stat .lbl { font-size: .72rem; }
+  .stats:has(.stat-long) .num { font-size: 1.3rem; }
+}
+@media (min-width: 900px) {
+  .recipe .ingredients { position: sticky; top: 4.5rem; max-height: calc(100vh - 5.5rem); overflow-y: auto; }
+}
+
+/* 10 ── TRYB CIEMNY: neutralna czerń zamiast granatu ─────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #111110; --sheet: #1a1a19; --ink: #ecebe6; --ink-2: #a3a29b;
+    --rule: #cfcec8; --hair: #31312e; --cobalt: #7f98ff; --cobalt-ink: #0b0b0a; --ink-3: #6e6d68;
+  }
+  .masthead h1 em { color: var(--cobalt); }
+}
+
+
+/* 11 ── poprawki z audytu */
+.recipe-head h1 { overflow-wrap: anywhere; hyphens: manual; }
+.stats:not(:has(.stat-long)) { grid-template-columns: repeat(auto-fill, minmax(7rem, 10rem)); }
+.filters { align-items: baseline; }
+.filters button { min-height: 44px; }
+.back, .source, footer a, .related a { display: inline-flex; align-items: center; min-height: 44px; }
+.related a { border-bottom: 0; text-decoration: underline; text-decoration-color: var(--cobalt); text-decoration-thickness: 2px; text-underline-offset: .25em; }
+.section-title { flex-wrap: wrap; }
+.section-title::after { min-width: 2rem; }
+.section td:not(:first-child), .section th:not(:first-child) { text-align: right; }
+.section tbody tr:last-child td { border-top: 2px solid var(--rule); font-weight: 600; }
+.section blockquote { border-left: 3px solid var(--cobalt); padding: .2rem 0 .2rem 1rem; margin: .8rem 0; }
+.intro blockquote { border-left: 3px solid var(--cobalt); padding: .2rem 0 .2rem 1rem; }
+.tools { padding-top: 1.2rem; }
+.source { margin-block: .9rem 0; }
+footer { padding-bottom: max(2rem, env(safe-area-inset-bottom)); }
+.method { max-width: 46rem; }
+.ingredients li { break-inside: avoid; }
+@media (min-width: 600px) and (max-width: 899px) {
+  .ingredients ul { columns: 2; column-gap: 2rem; }
+}
+@media print {
+  .pattern, footer::before { display: none; }
+  .method ol li.current { background: none; box-shadow: none; }
+}
+.ingredients .section.sub { padding-top: 0; }
+.ingredients .section.sub h3 { margin-top: .4rem; }
 </style>
 </head>
 <body>
@@ -353,56 +498,56 @@ footer a { text-decoration: none; color: var(--ink); }
 <main class="recipe">
 <aside class="ingredients"><section class="section "><h2 class="section-title">Składniki</h2><h3>Nadzienie jabłkowe</h3>
 <ul>
-<li>1,7 kg jabłek Pinova (~1,3 kg po obraniu), w kostkę 1,5 cm</li>
-<li>30 g masła</li>
+<li>1,7&nbsp;kg jabłek Pinova (~1,3&nbsp;kg po obraniu), w kostkę 1,5&nbsp;cm</li>
+<li>30&nbsp;g masła</li>
 <li>skórka otarta z 1 cytryny</li>
 <li>sok z ½ cytryny</li>
 <li>1 łyżeczka cynamonu</li>
 <li>szczypta soli</li>
-<li>15–20 g mąki ziemniaczanej</li>
+<li>15–20&nbsp;g mąki ziemniaczanej</li>
 <li>0–1 łyżka cukru <em>(zależnie od kwaskowatości jabłek)</em></li>
 </ul>
 <h3>Kruche ciasto</h3>
 <ul>
-<li>400 g mąki pszennej (typ 450–500)</li>
-<li>130 g cukru</li>
-<li>5 g soli</li>
-<li>270 g masła 82% <em>(zrumienionego na palone, razem z drobinkami)</em></li>
+<li>400&nbsp;g mąki pszennej (typ 450–500)</li>
+<li>130&nbsp;g cukru</li>
+<li>5&nbsp;g soli</li>
+<li>270&nbsp;g masła 82% <em>(zrumienionego na palone, razem z drobinkami)</em></li>
 <li>1 żółtko</li>
 <li>1–2 łyżki zimnej wody <em>(w razie potrzeby)</em></li>
 </ul>
 <h3>Wykończenie</h3>
 <ul>
-<li>40 g brązowego cukru</li>
+<li>40&nbsp;g brązowego cukru</li>
 </ul></section></aside>
 <div class="method"><section class="section "><h2 class="section-title">Przygotowanie</h2><h3>Palone masło</h3>
 <ol>
 <li>Roztop masło w rondlu z jasnym dnem, gotuj na średnim ogniu, mieszając, aż osad zrobi się orzechowo-brązowy.</li>
-<li>Przelej do miski razem z drobinkami i studź 5–10 min.</li>
+<li>Przelej do miski razem z drobinkami i studź 5–10&nbsp;min.</li>
 </ol>
 <h3>Nadzienie</h3>
 <ol>
 <li>Na patelni roztop masło, dodaj jabłka, skórkę, sok z cytryny, cynamon, sól i ewentualnie cukier.</li>
-<li>Duś 5 min pod przykryciem, potem 10–15 min bez przykrycia.</li>
+<li>Duś 5&nbsp;min pod przykryciem, potem 10–15&nbsp;min bez przykrycia.</li>
 <li>Wmieszaj mąkę ziemniaczaną, odcedź nadmiar soku i całkowicie ostudź.</li>
 </ol>
 <h3>Ciasto</h3>
 <ol>
 <li>Wymieszaj mąkę, cukier i sól. Wlej przestudzone palone masło, dodaj żółtko i zagnieć. Jeśli się kruszy, dodaj 1–2 łyżki zimnej wody.</li>
-<li>Podziel na pół. Połowę (~400 g) zamroź min. 30 min.</li>
-<li>Drugą połowę wciśnij w tortownicę 23 cm, z brzegami ~2 cm. Schłódź 20 min.</li>
+<li>Podziel na pół. Połowę (~400&nbsp;g) zamroź min. 30&nbsp;min.</li>
+<li>Drugą połowę wciśnij w tortownicę 23&nbsp;cm, z brzegami ~2&nbsp;cm. Schłódź 20&nbsp;min.</li>
 </ol>
 <h3>Pieczenie</h3>
 <ol>
 <li>Rozgrzej piekarnik do 190°C (góra-dół).</li>
-<li>Spód nakłuj widelcem i podpiecz 10–12 min.</li>
+<li>Spód nakłuj widelcem i podpiecz 10–12&nbsp;min.</li>
 <li>Wyłóż ostudzone jabłka, na wierzch zetrzyj zamrożone ciasto, posyp brązowym cukrem.</li>
-<li>Piecz 50–60 min na niższej półce. Jeśli wierzch za szybko się rumieni, po 35 min przykryj folią.</li>
-<li>Studź min. 2 h przed krojeniem.</li>
+<li>Piecz 50–60&nbsp;min na niższej półce. Jeśli wierzch za szybko się rumieni, po 35&nbsp;min przykryj folią.</li>
+<li>Studź min. 2&nbsp;h przed krojeniem.</li>
 </ol></section><section class="section "><h2 class="section-title">Wskazówki</h2><ul>
 <li>Unikaj jabłek Golden, Szampion i Gala, rozpadają się i puszczają dużo soku</li>
 <li>Pilnuj masła: z brązowego w spalone przechodzi w 20–30 s</li>
-<li>~420 kcal na kawałek (1/12)</li>
+<li>~420&nbsp;kcal na kawałek (1/12)</li>
 <li>Najlepsza następnego dnia; w lodówce 3–4 dni</li>
 </ul></section><section class="section"><h2 class="section-title">Powiązane</h2><div class="related"><a href="index.html?q=Ciasta">Ciasta</a><a href="index.html?q=Desery">Desery</a><a href="index.html?q=Jab%C5%82ka">Jabłka</a></div></section></div>
 </main>
