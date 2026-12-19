@@ -3,8 +3,8 @@ title: Mini cynamonki maślane
 type: przepis
 tags: [kuchnia, przepis, słodkie, drożdżowe, cynamon, deser]
 czas: 150 min
-porcje: 20
-kcal: ~170
+porcje: 30 (ok. 23 g ciasta/szt.)
+kcal: ~115
 ---
 
 # 🧾 Składniki
@@ -50,15 +50,15 @@ kcal: ~170
 1. Utrzyj masło z cukrem, cynamonem, mąką, wanilią i solą na gładką, smarowną pastę.
 
 ### Formowanie
-1. Rozwałkuj ciasto na prostokąt 40×30 cm.
+1. Rozwałkuj ciasto na długi, wąski pas 60×20 cm.
 2. Rozsmaruj równo pastę cynamonową, zostawiając 1 cm wolnego brzegu na jednym dłuższym boku.
-3. Zwiń ciasno od dłuższego boku, skleisz wolnym brzegiem.
-4. Pokrój nitką lub ostrym nożem na 20 plastrów po 2 cm.
-5. Ułóż ciasno w formie 20×30 cm wysmarowanej masłem (lub w foremkach do muffinek). Przykryj, odstaw na 30–40 min.
+3. Zwiń ciasno od dłuższego boku (rulon ok. 4 cm średnicy), skleisz wolnym brzegiem.
+4. Pokrój nitką lub ostrym nożem na ok. 30 plastrów po 2 cm.
+5. Ułóż w foremce do mini muffinek wysmarowanej masłem (lub ciasno w formie 20×30 cm). Przykryj, odstaw na 30–40 min.
 
 ### Pieczenie
 1. Posmaruj wierzchy roztopionym masłem.
-2. Piecz 15–18 min w 180°C (góra-dół), aż się zezłocą.
+2. Piecz 12–14 min w 180°C (góra-dół), aż się zezłocą.
 3. Studź 10 min.
 
 ### Polewa
@@ -73,6 +73,7 @@ kcal: ~170
 - Pasta (zamiast posypki) nie wycieka i daje wilgotne, kleiste warstwy.
 - Masło do ciasta dodawaj powoli, wtedy ciasto będzie maślane, ale nie tłuste.
 - Na wieczór przed: uformowane cynamonki trzymaj noc w lodówce, rano daj im 45 min w cieple i piecz.
+- Potrzebujesz dokładnie 20? Krój plastry po 3 cm – będą węższe, ale wyższe (~35 g, piecz 15–18 min).
 - Nie przepiekaj, środek ma zostać miękki.
 
 ---
