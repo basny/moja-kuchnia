@@ -315,3 +315,17 @@ footer a { text-decoration: none; color: var(--ink); }
   .recipe { grid-template-columns: 16rem 1fr; }
   .ingredients { position: static; max-height: none; }
 }
+
+/* ── długie opisy w kafelkach, wstęp, źródło ─────────────────────────────── */
+.stat-long { grid-column: 1 / -1; }
+.stat-long + .stat, .stat + .stat-long { border-left: 0; padding-left: 0; }
+.stat-long:not(:first-child) { border-top: 1px solid var(--hair); }
+.stat-long .num {
+  font-size: 1.25rem; font-stretch: 75%; font-weight: 700; line-height: 1.2;
+  text-wrap: balance;
+}
+.intro { max-width: 40rem; padding: 1.1rem 0 0; font-size: 1.05em; }
+.intro p + p, .intro ul { margin-top: .5rem; }
+.intro ul { padding-left: 1.2rem; }
+.source { display: inline-block; margin-top: .9rem; color: var(--ink-2); text-decoration: none; border-bottom: 1px solid var(--hair); }
+.source:hover { color: var(--cobalt); border-color: var(--cobalt); }

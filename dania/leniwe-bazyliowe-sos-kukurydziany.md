@@ -3,7 +3,8 @@ title: Bazyliowe leniwe w kremowym sosie kukurydzianym z karmelizowanymi pomidor
 type: przepis
 tags: [kuchnia, przepis, obiad, wege, święta, leniwe, kluski, twaróg, kukurydza]
 czas: 40 min (25 min pracy)
-porcje: ok. 3 (szacunek, ~428 kcal/porcja)
+porcje: ok. 3
+kcal: ~428
 zrodlo: https://centrumrespo.pl/przepisy/bazyliowe-leniwe-w-kremowym-sosie-kukurydzianym-z-karmelizowanymi-pomidorami-przepisy-podopiecznych/
 ---
 
