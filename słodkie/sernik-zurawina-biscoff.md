@@ -3,7 +3,7 @@ title: Świąteczny sernik z żurawiną na spodzie z Biscoff
 type: przepis
 tags: [kuchnia, przepis, deser, ciasto, sernik, żurawina, biscoff, święta]
 czas: 25 min + 1 h 40 min pieczenia/studzenia w piekarniku + noc w lodówce
-porcje: tortownica 22 cm (ok. 12 kawałków)
+porcje: ok. 12 (tortownica 22 cm)
 zrodlo: https://przepisy.lidl.pl/przepis/swiateczny-sernik-z-zurawina
 ---
 

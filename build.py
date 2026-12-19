@@ -9,7 +9,7 @@ import re
 import html
 import json
 import unicodedata
-from urllib.parse import quote
+from urllib.parse import quote, urlparse
 from pathlib import Path
 
 try:
@@ -154,6 +154,7 @@ def parse_recipe(path, category):
         "porcje":   str(frontmatter.get("porcje", "") or ""),
         "kcal":     str(frontmatter.get("kcal", "") or ""),
         "bialko":   str(frontmatter.get("białko", "") or ""),
+        "zrodlo":   str(frontmatter.get("zrodlo", "") or frontmatter.get("źródło", "") or ""),
         "sections": sections,
         "filename": f"{ascii_slug(category)}-{slug}.html",
     }
@@ -173,6 +174,9 @@ def collect_recipes():
 
 
 def md_to_html(text):
+    # Obsidian pozwala na liste zaraz pod akapitem; Python-Markdown wymaga pustej linii
+    text = re.sub(r"(?m)^((?![ \t]*(?:[-*+]|\d+\.)[ \t]).*\S.*)\n(?=[ \t]*(?:[-*+]|\d+\.)[ \t])", r"\1\n\n", text)
+    text = re.sub(r"~~(.+?)~~", r"<del>\1</del>", text)
     return markdown.Markdown(extensions=["tables", "nl2br"]).convert(wikilinks(text))
 
 
@@ -189,7 +193,13 @@ def split_sections(body):
         if not chunk:
             continue
         title, rest = "", chunk
-        m = re.match(r"^#{1,2}\s+(.+)$", chunk, re.M)
+        m = re.search(r"^#{1,2}\s+(.+)$", chunk, re.M)
+        if m and m.start() > 0:
+            # tekst przed pierwszym naglowkiem (np. wstep nad skladnikami) -> osobna sekcja
+            intro = chunk[:m.start()].strip()
+            sections.append({"title": "", "kind": "other", "html": md_to_html(intro), "raw": intro})
+            chunk = chunk[m.start():]
+            m = re.match(r"^#{1,2}\s+(.+)$", chunk, re.M)
         if m and m.start() == 0:
             title = clean_heading(m.group(1))
             rest = chunk[m.end():].strip()
@@ -244,7 +254,7 @@ def build_index(recipes):
         cat = r["category"]
         meta = [f'<b>{CATEGORY_LABELS.get(cat, cat)}</b>']
         if r["porcje"]:
-            meta.append(f'{r["porcje"]} porc.')
+            meta.append(f'{r["porcje"]} porc.' if is_short(r["porcje"]) else r["porcje"])
         if r["kcal"]:
             meta.append(f'{r["kcal"]} kcal')
         if r["bialko"]:
@@ -341,26 +351,42 @@ def related_html(sec):
     return f'<section class="section"><h2 class="section-title">{sec["title"]}</h2><div class="related">{items}</div></section>'
 
 
+def is_short(value):
+    """Krotka wartosc (np. '40 min', '6', '10-12') miesci sie w duzej cyfrze."""
+    return len(value) <= 7
+
+
+def stat_html(value, label, unit=""):
+    """Kafelek w naglowku przepisu. Dlugie opisy ('25 min + noc...') ida mniejszym krojem."""
+    value = str(value).strip()
+    if unit and re.fullmatch(rf"~?[\d,.–-]+\s*{unit}", value):
+        num = f'{html.escape(value[:-len(unit)].strip())}<small>{unit}</small>'
+    elif is_short(value):
+        num = html.escape(value)
+    else:
+        return f'<div class="stat stat-long"><span class="num">{html.escape(value)}</span><span class="lbl">{label}</span></div>'
+    return f'<div class="stat"><span class="num">{num}</span><span class="lbl">{label}</span></div>'
+
+
 def build_recipe_page(recipe):
     cat   = recipe["category"]
     label = CATEGORY_LABELS.get(cat, cat)
     stats = []
     if recipe["czas"]:
-        czas = recipe["czas"].replace(" min", "")
-        stats.append(f'<div class="stat"><span class="num">{czas}<small>min</small></span><span class="lbl">czas</span></div>')
+        stats.append(stat_html(recipe["czas"], "czas", unit="min"))
     if recipe["porcje"]:
-        stats.append(f'<div class="stat"><span class="num">{recipe["porcje"]}</span><span class="lbl">porcji</span></div>')
+        stats.append(stat_html(recipe["porcje"], "porcje"))
     if recipe["kcal"]:
-        kcal = str(recipe["kcal"]).replace("~", "")
-        stats.append(f'<div class="stat"><span class="num">~{kcal}</span><span class="lbl">kcal</span></div>')
+        stats.append(stat_html("~" + str(recipe["kcal"]).replace("~", ""), "kcal"))
     if recipe["bialko"]:
-        bialko = str(recipe["bialko"]).replace("~", "").replace(" g", "")
-        stats.append(f'<div class="stat"><span class="num">~{bialko}<small>g</small></span><span class="lbl">białka</span></div>')
+        stats.append(stat_html("~" + str(recipe["bialko"]).replace("~", ""), "białka", unit="g"))
     stats_html = f'<div class="stats">{"".join(stats)}</div>' if stats else ""
 
-    aside, main, tail = [], [], []
+    aside, main, tail, intro = [], [], [], []
     for sec in recipe["sections"]:
-        if sec["kind"] == "ingredients":
+        if sec["kind"] == "other" and not sec["title"] and not aside and not main:
+            intro.append(sec["html"])
+        elif sec["kind"] == "ingredients":
             aside.append(section_html(sec, ""))
         elif sec["kind"] == "related":
             tail.append(related_html(sec))
@@ -375,6 +401,9 @@ def build_recipe_page(recipe):
         f'  <div class="eyebrow label">{label}</div>',
         f'  <h1>{recipe["title"]}</h1>',
         f'  {stats_html}',
+        f'  <div class="intro">{"".join(intro)}</div>' if intro else "",
+        (f'  <a class="source label" href="{html.escape(recipe["zrodlo"])}" rel="noopener">Źródło: '
+         f'{html.escape(urlparse(recipe["zrodlo"]).netloc.removeprefix("www."))} ↗</a>') if recipe["zrodlo"].startswith("http") else "",
         '  <div class="tools">'
         '<button class="tool-btn" id="wake" aria-pressed="false">Ekran nie gaśnie</button>'
         '<button class="tool-btn" id="reset">Wyczyść odhaczone</button></div>',
