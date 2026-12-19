@@ -177,7 +177,16 @@ def md_to_html(text):
     # Obsidian pozwala na liste zaraz pod akapitem; Python-Markdown wymaga pustej linii
     text = re.sub(r"(?m)^((?![ \t]*(?:[-*+]|\d+\.)[ \t]).*\S.*)\n(?=[ \t]*(?:[-*+]|\d+\.)[ \t])", r"\1\n\n", text)
     text = re.sub(r"~~(.+?)~~", r"<del>\1</del>", text)
-    return markdown.Markdown(extensions=["tables", "nl2br"]).convert(wikilinks(text))
+    out = markdown.Markdown(extensions=["tables", "nl2br"]).convert(wikilinks(text))
+    out = EMOJI_RE.sub("", out)
+    # liczba i jednostka w jednej linii ("200 g", "45 min", "190 °C")
+    out = re.sub(r"(\d) (?=(?:g|kg|dag|ml|l|min|h|cm|mm|kcal|szt\.?|°C)\b|°C)", "\\1&nbsp;", out)
+    # "**Pieczenie:** ..." na poczatku kroku -> wyrozniony wstep
+    out = re.sub(r"<li><strong>([^<]{1,40}:)</strong>", r'<li><strong class="lead">\1</strong>', out)
+    return out
+
+
+EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\u2B00-\u2BFF\uFE0F\u200D]+ ?")
 
 
 def clean_heading(text):
@@ -340,10 +349,23 @@ def section_html(sec, cls):
     return f'<section class="section {cls}">{title}{sec["html"]}</section>'
 
 
-def related_html(sec):
+def link_has_target(target, recipes):
+    """Czy wyszukiwarka na stronie glownej cos znajdzie (ta sama logika co FILTER_JS)."""
+    q = target.strip().lower()
+    if len(q) > 4:
+        q = q[:-1]
+    return any(q in html.unescape(r["title"]).lower() or any(q in html.unescape(t).lower() for t in r["tags"])
+               for r in recipes)
+
+
+def related_html(sec, recipes):
     links = re.findall(r"\[\[([^\]|]+)(?:\|([^\]]+))?\]\]", sec["raw"])
     if not links:
         return section_html(sec, "related-sec")
+    # linki do notatek z Obsidiana, ktorych nie ma na stronie, dawaly pusta liste
+    links = [(t, l) for t, l in links if link_has_target(t, recipes)]
+    if not links:
+        return ""
     items = "".join(
         f'<a href="index.html?q={quote(target.strip())}">{html.escape(label or target)}</a>'
         for target, label in links
@@ -368,7 +390,7 @@ def stat_html(value, label, unit=""):
     return f'<div class="stat"><span class="num">{num}</span><span class="lbl">{label}</span></div>'
 
 
-def build_recipe_page(recipe):
+def build_recipe_page(recipe, recipes=()):
     cat   = recipe["category"]
     label = CATEGORY_LABELS.get(cat, cat)
     stats = []
@@ -382,16 +404,31 @@ def build_recipe_page(recipe):
         stats.append(stat_html("~" + str(recipe["bialko"]).replace("~", ""), "białka", unit="g"))
     stats_html = f'<div class="stats">{"".join(stats)}</div>' if stats else ""
 
-    aside, main, tail, intro = [], [], [], []
+    aside, main, tail, intro, sub_method = [], [], [], [], []
+    seen_method = False
     for sec in recipe["sections"]:
         if sec["kind"] == "other" and not sec["title"] and not aside and not main:
             intro.append(sec["html"])
         elif sec["kind"] == "ingredients":
             aside.append(section_html(sec, ""))
         elif sec["kind"] == "related":
-            tail.append(related_html(sec))
+            tail.append(related_html(sec, recipes))
+        elif (sec["kind"] == "other" and sec["title"] and not seen_method
+              and re.match(r"\s*[-*+]\s", sec["raw"])):
+            # podprzepis (np. "Karmelizowana cebula"): lista -> skladniki, "**Przygotowanie:**" -> kroki
+            parts = re.split(r"(?m)^\*\*Przygotowanie:?\*\*:?[ \t]*$", sec["raw"], maxsplit=1)
+            aside.append(f'<section class="section sub"><h3>{sec["title"]}</h3>{md_to_html(parts[0])}</section>')
+            if len(parts) > 1 and parts[1].strip():
+                sub_method.append(f'<h3>{sec["title"]}</h3>{md_to_html(parts[1])}')
         else:
+            if sec["kind"] == "method":
+                seen_method = True
+                if sub_method:
+                    sec = dict(sec, html="".join(sub_method) + sec["html"])
+                    sub_method = []
             main.append(section_html(sec, ""))
+    if sub_method:
+        main.insert(0, f'<section class="section"><h2 class="section-title">Przygotowanie</h2>{"".join(sub_method)}</section>')
     lines = [
         html_head(f'{recipe["title"]} · {SITE_TITLE}'),
         "<body>",
@@ -438,7 +475,7 @@ def build():
     print(f"OK  index.html ({len(recipes)} przepisow)")
 
     for r in recipes:
-        (DOCS_DIR / r["filename"]).write_text(build_recipe_page(r), encoding="utf-8")
+        (DOCS_DIR / r["filename"]).write_text(build_recipe_page(r, recipes), encoding="utf-8")
         print(f"    {r['filename']}")
 
     print("\nGotowe! Otworz: docs/index.html")
