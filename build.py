@@ -29,7 +29,7 @@ except ImportError:
 # ── konfiguracja ─────────────────────────────────────────────────────────────
 BASE_DIR   = Path(__file__).parent
 DOCS_DIR   = BASE_DIR / "docs"
-CATEGORIES = ["dania", "drinki", "kanapki", "słodkie"]
+CATEGORIES = ["dania", "drinki", "kanapki", "sosy", "słodkie"]
 SITE_TITLE = "Moja kuchnia"
 SKIP_TAGS  = {"kuchnia", "przepis"}
 
@@ -37,6 +37,7 @@ CATEGORY_LABELS = {
     "dania":   "Dania",
     "drinki":  "Drinki",
     "kanapki": "Kanapki",
+    "sosy":    "Sosy i dipy",
     "słodkie": "Słodkie",
 }
 # Wczytaj CSS z pliku zewnętrznego (docs_style.css obok build.py)

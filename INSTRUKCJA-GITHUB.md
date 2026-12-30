@@ -76,6 +76,7 @@ kuchnia/
 │   └── *.md
 ├── kanapki/
 │   └── *.md
+├── sosy/
 ├── słodkie/
 │   └── *.md
 └── docs/                     ← wygenerowana strona (auto)
